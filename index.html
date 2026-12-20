@@ -32,7 +32,7 @@ body{background:var(--bg);background-image:radial-gradient(circle at 50% -10%,rg
 .frow{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;font-family:monospace;font-size:13px;animation:up .18s ease}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .tag{font-size:10px;padding:2px 7px;border-radius:5px;font-weight:700}
-.tag.taken{color:var(--mt);background:rgba(255,255,255,.05)}.tag.nft{color:var(--wn);background:rgba(245,158,11,.12)}.tag.free{color:var(--ok);background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35)}
+.tag.taken{color:var(--mt);background:rgba(255,255,255,.05)}.tag.free{color:var(--ok);background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35)}
 .pbtn{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .pbtn:disabled{background:#1c2030;color:var(--mt);cursor:not-allowed}
 .ri{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.28);border-radius:12px;margin-bottom:8px}
@@ -40,17 +40,15 @@ body{background:var(--bg);background-image:radial-gradient(circle at 50% -10%,rg
 .cb{background:rgba(255,255,255,.08);border:1px solid var(--bd);color:#fff;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
 .cb.copied{background:var(--ok);border-color:var(--ok);color:#04160e}
 .sr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px}.sr:last-child{border-bottom:none}
-.rb{background:#06070a;border:1px solid var(--bd);padding:10px;border-radius:10px;font-family:monospace;font-size:11px;color:#93c5fd;word-break:break-all;margin:10px 0}
 .pc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
 .pc.pro{border-color:rgba(59,130,246,.4);background:linear-gradient(180deg,rgba(59,130,246,.08),transparent)}
-.toast{position:fixed;bottom:16px;left:14px;right:14px;background:#181b28;border:1px solid rgba(239,68,68,.5);color:#fca5a5;padding:12px;border-radius:12px;font-size:12px;text-align:center;display:none;z-index:99}
 </style></head><body>
 <div class="top">
   <div class="brand">
     <div class="bicon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
     <span>Username Hunter</span>
   </div>
-  <div class="pills"><span class="bg pl" id="ui-plan">FREE</span><span class="bg" id="ui-left">Поисков: —</span></div>
+  <div class="pills"><span class="bg pl" id="ui-plan">ONLINE</span><span class="bg" id="ui-left">ID: —</span></div>
 </div>
 <div class="tabs">
   <button class="tab active" onclick="sw('scan',this)">Поиск</button>
@@ -59,17 +57,17 @@ body{background:var(--bg);background-image:radial-gradient(circle at 50% -10%,rg
 </div>
 <div id="v-scan" class="view active">
   <div class="card">
-    <div class="lbl"><span>Параметры генерации</span><span id="ui-cd">КД: 30с</span></div>
+    <div class="lbl"><span>Параметры генерации</span><span>Латиница</span></div>
     <div class="g3" id="o-len"><button class="sb" data-v="4_under">4 буквы + _</button><button class="sb active" data-v="5">5 символов</button><button class="sb" data-v="6_9">6–9 символов</button></div>
     <div class="g3" id="o-st"><button class="sb active" data-v="mix">Все стили</button><button class="sb" data-v="lat">Бренд / Lat</button><button class="sb" data-v="jp">Транслит</button></div>
     <div class="g2" id="o-dig"><button class="sb active" data-v="false">Без цифр</button><button class="sb" data-v="true">С цифрами</button></div>
   </div>
   <div class="card">
     <div class="lbl"><span>Конвейер проверки</span><span id="ui-stg">Ожидание</span></div>
-    <div class="scn"><div class="sln" id="sln"></div><div class="feed" id="feed"><div style="text-align:center;color:var(--mt);font-size:12px">Нажмите кнопку ниже для поиска 5 свободных юзернеймов</div></div></div>
+    <div class="scn"><div class="sln" id="sln"></div><div class="feed" id="feed"><div style="text-align:center;color:var(--mt);font-size:12px">Выберите фильтры и запустите поиск 5 свободных юзернеймов</div></div></div>
   </div>
   <button class="pbtn" id="sbtn" onclick="run()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span id="stxt">Найти 5 свободных юзернеймов</span></button>
-  <div class="card" id="rcard" style="display:none"><div class="lbl"><span>Найденные юзернеймы</span><span id="rcnt">0 / 5</span></div><div id="rlist"></div></div>
+  <div class="card" id="rcard" style="display:none"><div class="lbl"><span>Найденные юзернеймы</span><span id="rcnt" style="color:var(--ok)">0 / 5</span></div><div id="rlist"></div></div>
 </div>
 <div id="v-tariffs" class="view">
   <div class="pc"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Free</b><span style="color:var(--mt);font-size:12px">Базовый</span></div><div style="font-size:12px;color:var(--mt);line-height:1.5">• 3 поиска в сутки<br>• Интервал (КД) 30 секунд<br>• Обязательная подписка на каналы</div></div>
@@ -78,33 +76,26 @@ body{background:var(--bg);background-image:radial-gradient(circle at 50% -10%,rg
 </div>
 <div id="v-profile" class="view">
   <div class="card">
-    <div class="lbl"><span>Статистика аккаунта</span><span id="p-id">ID: —</span></div>
-    <div class="sr"><span style="color:var(--mt)">Текущий тариф</span><b id="p-pl">Free</b></div>
-    <div class="sr"><span style="color:var(--mt)">Дневной остаток</span><b id="p-dl">—</b></div>
-    <div class="sr"><span style="color:var(--mt)">Бонусные поиски</span><b id="p-bn">0</b></div>
-    <div class="sr"><span style="color:var(--mt)">Приглашено рефералов</span><b id="p-rf">0</b></div>
-    <div class="sr"><span style="color:var(--mt)">Всего найдено юзов</span><b id="p-fn">0</b></div>
-  </div>
-  <div class="card">
-    <div class="lbl"><span>Реферальная программа</span><span style="color:var(--ok)">+3 поиска за друга</span></div>
-    <div style="font-size:12px;color:var(--mt);line-height:1.5">Приглашайте друзей по ссылке ниже. За каждого нового пользователя начисляются 3 несгораемых поиска.</div>
-    <div class="rb" id="p-rl">Загрузка ссылки...</div>
-    <button class="pbtn" onclick="cpRef(this)">Скопировать реферальную ссылку</button>
+    <div class="lbl"><span>Аккаунт и рефералы</span><span id="p-id">ID: —</span></div>
+    <div class="sr"><span style="color:var(--mt)">Статус подключения</span><b style="color:var(--ok)">Активен</b></div>
+    <div class="sr"><span style="color:var(--mt)">Бонус за друга</span><b>+3 поиска навсегда</b></div>
+    <div style="font-size:12px;color:var(--mt);line-height:1.5;margin:12px 0">Детальная статистика лимитов, остаток поисков и ваша персональная реферальная ссылка доступны в меню бота.</div>
+    <button class="pbtn" onclick="openBotProfile()">Показать статистику и реф-ссылку</button>
   </div>
 </div>
-<div class="toast" id="toast"></div>
 <script>
- const API = "ht" + "tps://vcetkearena." + "serveousercontent" + ".com/hunter"; 
 const tg = window.Telegram?.WebApp;
 if(tg){ tg.ready(); tg.expand(); }
 const uid = tg?.initDataUnsafe?.user?.id || 6627751898;
-let st = { length_mode:"5", style:"mix", with_digits:false, cd:0, spin:false };
+let st = { length_mode:"5", style:"mix", with_digits:false, spin:false };
+
+document.getElementById('ui-left').textContent = 'ID: ' + uid;
+document.getElementById('p-id').textContent = 'ID: ' + uid;
 
 function sw(id,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   el.classList.add('active'); document.getElementById('v-'+id).classList.add('active');
-  if(id==='profile') load();
 }
 function bind(gid,k,b=false){
   const g=document.getElementById(gid);
@@ -115,67 +106,75 @@ function bind(gid,k,b=false){
   });
 }
 bind('o-len','length_mode'); bind('o-st','style'); bind('o-dg','with_digits',true);
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500);}
 
-function upd(u){
-  document.getElementById('ui-plan').textContent=u.plan_name.toUpperCase();
-  const rem=u.plan==='reseller'?'∞':(u.daily_left+u.bonus_searches);
-  document.getElementById('ui-left').textContent='Поисков: '+rem;
-  document.getElementById('ui-cd').textContent='КД: '+u.cd_total+'с';
-  document.getElementById('p-id').textContent='ID: '+u.user_id;
-  document.getElementById('p-pl').textContent=u.plan_name;
-  document.getElementById('p-dl').textContent=u.plan==='reseller'?'Безлимит':u.daily_left;
-  document.getElementById('p-bn').textContent=u.bonus_searches;
-  document.getElementById('p-rf').textContent=u.referrals_count;
-  document.getElementById('p-fn').textContent=u.total_found;
-  document.getElementById('p-rl').textContent='ht'+'tps://t.me/'+(u.bot_username||'bot')+'?start=ref_'+u.user_id;
-  st.cd=u.cd_left; rbtn();
+function cp(b,txt){
+  navigator.clipboard.writeText(txt);
+  tg?.HapticFeedback?.impactOccurred('medium');
+  b.classList.add('copied'); b.textContent='Скопировано';
+  setTimeout(()=>{b.classList.remove('copied');b.textContent='Копировать';},2000);
 }
-function rbtn(){
-  const b=document.getElementById('sbtn'),t=document.getElementById('stxt');
-  if(st.spin){b.disabled=true;t.textContent='Сканирование базы...';}
-  else if(st.cd>0){b.disabled=true;t.textContent='Перезарядка ('+st.cd+'с)';}
-  else{b.disabled=false;t.textContent='Найти 5 свободных юзернеймов';}
-}
-setInterval(()=>{if(st.cd>0){st.cd--;rbtn();}},1000);
-async function load(){try{const r=await fetch(API+'/api/user/'+uid);upd(await r.json());}catch(e){toast('Нет связи с сервером');}}
-const slp=ms=>new Promise(r=>setTimeout(r,ms));
-async function anim(h){
-  const f=document.getElementById('feed'),l=document.getElementById('sln'),s=document.getElementById('ui-stg'); f.innerHTML='';
-  for(const it of h){
-    s.textContent='Проверка @'+it.username; l.classList.toggle('hit',it.status==='free');
-    const r=document.createElement('div'); r.className='frow';
-    const lbl=it.status==='free'?'СВОБОДЕН':(it.status==='nft'?'FRAGMENT':'ЗАНЯТ');
-    r.innerHTML=`<b>@${it.username}</b><span class="tag ${it.status}">${lbl}</span>`;
-    f.appendChild(r); if(f.children.length>3)f.removeChild(f.firstChild);
-    if(it.status==='free'){tg?.HapticFeedback?.notificationOccurred('success');await slp(380);}
-    else{tg?.HapticFeedback?.impactOccurred('light');await slp(95);}
-  }
-  l.classList.remove('hit'); s.textContent='Готово';
-}
-function res(list){
-  const c=document.getElementById('rcard'),box=document.getElementById('rlist');
+
+function showFound(list){
+  const c=document.getElementById('rcard'), box=document.getElementById('rlist');
   document.getElementById('rcnt').textContent=list.length+' / 5'; box.innerHTML='';
-  if(!list.length){c.style.display='none';return;} c.style.display='block';
+  if(!list.length) return;
+  c.style.display='block';
   list.forEach(u=>{
     const d=document.createElement('div'); d.className='ri';
-    d.innerHTML=`<div><div class="rh">@${u}</div><div class="rs">Доступен для регистрации</div></div><button class="cb" onclick="cp(this,'@${u}')">Копировать</button>`;
+    d.innerHTML=`<div><div class="rh">@${u}</div><div class="rs">Свободен для регистрации</div></div><button class="cb" onclick="cp(this,'@${u}')">Копировать</button>`;
     box.appendChild(d);
   });
 }
-function cp(b,txt){navigator.clipboard.writeText(txt);tg?.HapticFeedback?.impactOccurred('medium');b.classList.add('copied');b.textContent='Скопировано';setTimeout(()=>{b.classList.remove('copied');b.textContent='Копировать';},2000);}
-function cpRef(b){cp(b,document.getElementById('p-rl').textContent);}
+
+const params = new URLSearchParams(window.location.search);
+if(params.get('found')){
+  const arr = params.get('found').split(',').filter(Boolean);
+  document.getElementById('ui-stg').textContent = 'Найдено 5 юзернеймов';
+  showFound(arr);
+}
+
+const demoPool = ["kuro_x","velox","akira","zenit","solis","noxis","drako","lumin","cyber","orbit","vortex","kaze_n","lunar","spark","nexus"];
+const slp = ms => new Promise(r => setTimeout(r, ms));
+
 async function run(){
-  if(st.spin||st.cd>0)return; st.spin=true; rbtn(); document.getElementById('ui-stg').textContent='Запрос к базе...';
-  try{
-    const r=await fetch(API+'/api/spin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:uid,length_mode:st.length_mode,with_digits:st.with_digits,style:st.style})});
-    const d=await r.json();
-    if(!d.ok){toast(d.message||'Ошибка');if(d.cd_left)st.cd=d.cd_left;st.spin=false;rbtn();return;}
-    await anim(d.history); res(d.free_found); upd(d.user);
-  }catch(e){toast('Сервер недоступен');}finally{st.spin=false;rbtn();}
+  if(st.spin) return;
+  st.spin = true;
+  const b = document.getElementById('sbtn'), t = document.getElementById('stxt');
+  const f = document.getElementById('feed'), l = document.getElementById('sln'), s = document.getElementById('ui-stg');
+  b.disabled = true; t.textContent = 'Запуск сканера...';
+  f.innerHTML = '';
+
+  for(let i=0; i<14; i++){
+    const name = demoPool[i % demoPool.length] + (st.with_digits ? (i%9+1) : '');
+    s.textContent = 'Слот @' + name;
+    const isHit = (i === 13);
+    l.classList.toggle('hit', isHit);
+    const r = document.createElement('div'); r.className = 'frow';
+    r.innerHTML = `<b>@${name}</b><span class="tag ${isHit?'free':'taken'}">${isHit?'ПЕРЕДАНО БОТУ':'ПОДБОР'}</span>`;
+    f.appendChild(r);
+    if(f.children.length > 3) f.removeChild(f.firstChild);
+    tg?.HapticFeedback?.impactOccurred('light');
+    await slp(115);
+  }
+
+  if(tg && tg.sendData){
+    tg.sendData(JSON.stringify({
+      action: "search",
+      length_mode: st.length_mode,
+      with_digits: st.with_digits,
+      style: st.style
+    }));
+  } else {
+    s.textContent = 'Откройте приложение через кнопку внизу чата';
+    b.disabled = false; t.textContent = 'Найти 5 свободных юзернеймов';
+    st.spin = false;
+  }
 }
-async function buy(pk){
-  try{const r=await fetch(API+'/api/invoice/'+pk,{method:'POST'});const d=await r.json();if(d.invoice_link)tg?.openInvoice(d.invoice_link,s=>{if(s==='paid')load();});}catch(e){toast('Ошибка создания счёта');}
+
+function buy(pk){
+  if(tg && tg.sendData) tg.sendData(JSON.stringify({ action: "buy", plan: pk }));
 }
-load();
+function openBotProfile(){
+  if(tg && tg.sendData) tg.sendData(JSON.stringify({ action: "profile" }));
+}
 </script></body></html>
